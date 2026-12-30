@@ -8,7 +8,7 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        // create diff map (or add to map at same time), add to map first, then search, should work because initially only have 1 element, so it's impossible to find match right away
+        // create diff map (or add to map at same time)
         // map containing differences of target - nums[i], key: target-nums[i], val:index
         std::unordered_map<int, int> diff_map;
         std::vector<int> res;
