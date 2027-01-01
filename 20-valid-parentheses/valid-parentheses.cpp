@@ -16,23 +16,16 @@ public:
             {'(',')'}, {'[', ']'}, {'{', '}'}
         };
 
-        for (int i = 0; i < s.size(); ++i) {
+        for (char c : s) {
             // if opening bracket append
-            if (valid_mappings.contains(s[i])) {
-                openStack.push(s[i]);
+            if (valid_mappings.contains(c)) {
+                openStack.push(c);
             } else {
                 // if closing bracket and matches pop off, else return False
-                if (!openStack.empty()) {
-                    char open_char = openStack.top();
-                    char matching_char = valid_mappings.at(open_char);
-                    if (s[i] != matching_char) {
+                if (openStack.empty() || c != valid_mappings.at(openStack.top())) {
                         return false;
-                    } else {
-                        openStack.pop();
-                    }
-                } else {
-                    return false;
-                }
+                } 
+                openStack.pop();
             }
         }
         return openStack.empty();
